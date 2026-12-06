@@ -18,12 +18,13 @@
         "symfony/process": "^7.0"
     },
     "require-dev": {
+        "cweagans/composer-patches": "^2.0",
         "larastan/larastan": "^3.3",
         "laravel/pint": "^1.21",
         "pestphp/pest": "^3.8",
-        "pestphp/pest-plugin-type-coverage": "^3.5",
-        "phpstan/phpstan": "^2.1 <2.3.6",
-        "pollora/harness": "^0.1.43",
+        "pestphp/pest-plugin-type-coverage": "^3.6.1",
+        "phpstan/phpstan": "^2.4",
+        "pollora/harness": "^0.1.44",
         "rector/rector": "^2.0"
     },
     "bin": [
@@ -60,6 +61,7 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
+            "cweagans/composer-patches": true,
             "pestphp/pest-plugin": true
         }
     },

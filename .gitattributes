@@ -17,3 +17,6 @@
 /pint.json export-ignore
 /rector.php export-ignore
 /tests export-ignore
+/patches.json export-ignore
+/patches.lock.json export-ignore
+/patches export-ignore

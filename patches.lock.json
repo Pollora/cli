@@ -1,0 +1,17 @@
+{
+    "_hash": "528dec89935dd286f07355e7b2d63fd3b532b076eb3caf1ff15fc77ebb470e97",
+    "patches": {
+        "pestphp/pest-plugin-type-coverage": [
+            {
+                "package": "pestphp/pest-plugin-type-coverage",
+                "description": "Read collected data with PHPStan 2.4 (upstream pestphp/pest-plugin-type-coverage#84)",
+                "url": "patches/pest-plugin-type-coverage-phpstan-2.4.patch",
+                "sha256": "46d475a6e21428278da863d58724bd8163d742980fa823c64c6cc74f99661bce",
+                "depth": 1,
+                "extra": {
+                    "provenance": "patches-file:patches.json"
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "patches": {
+        "pestphp/pest-plugin-type-coverage": {
+            "Read collected data with PHPStan 2.4 (upstream pestphp/pest-plugin-type-coverage#84)": "patches/pest-plugin-type-coverage-phpstan-2.4.patch"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+--- a/src/TestCaseForTypeCoverage.php
++++ b/src/TestCaseForTypeCoverage.php
+@@ -111,22 +111,26 @@
+ 
+         $actualErrors = $analyserResult->getUnorderedErrors();
+         $ruleErrorTransformer = self::getContainer()->getByType(RuleErrorTransformer::class);
+-        if ($analyserResult->getCollectedData() !== []) {
++        $collectedData = method_exists($analyserResult, 'getLazyCollectedData')
++            ? $analyserResult->getLazyCollectedData()->toArray()
++            : $analyserResult->getCollectedData();
++
++        if ($collectedData !== []) {
+             $ruleRegistry = new DirectRegistry($this->getRules());
+             $nodeType = CollectedDataNode::class;
+-            $node = new CollectedDataNode($analyserResult->getCollectedData(), true);
++            $node = new CollectedDataNode($collectedData, true);
+             $scopeFactory = $this->createScopeFactory($this->createReflectionProvider(), $this->getTypeSpecifier());
+             $scope = $scopeFactory->create(ScopeContext::create('irrelevant'));
+             foreach ($ruleRegistry->getRules($nodeType) as $rule) {
+                 $ruleErrors = $rule->processNode($node, $scope);
+                 foreach ($ruleErrors as $ruleError) {
+                     if ($this->ignored($ruleError)) {
+-                        $this->ignoredErrors[] = $ruleErrorTransformer->transform($ruleError, $scope, [], $node);
++                        $this->ignoredErrors[] = $ruleErrorTransformer->transform($ruleError, $scope, [], $node, false);
+ 
+                         continue;
+                     }
+ 
+-                    $actualErrors[] = $ruleErrorTransformer->transform($ruleError, $scope, [], $node);
++                    $actualErrors[] = $ruleErrorTransformer->transform($ruleError, $scope, [], $node, false);
+                 }
+             }
+         }
