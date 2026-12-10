@@ -24,7 +24,7 @@
         "pestphp/pest": "^3.8",
         "pestphp/pest-plugin-type-coverage": "^3.6.1",
         "phpstan/phpstan": "^2.4",
-        "pollora/harness": "^0.1.48",
+        "pollora/harness": "^0.1.49",
         "rector/rector": "^2.0"
     },
     "bin": [
